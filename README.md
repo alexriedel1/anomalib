@@ -18,7 +18,7 @@ lists them. **Every change below has to survive merges from upstream `main`.**
 - qbox trains on folders of normal images only. Validation and test sets come from synthetic
   anomalies (`TestSplitMode.SYNTHETIC`), with the blend factor set by the expected-severity option.
 
-Upstream baseline at the last merge: `7d2a8ead` (`chore(lib): bump to dev (#3791)`). To list every
+Upstream baseline at the last merge: `8cd7efd5` (`chore(release): prepare v2.9.2 (#4043)`). To list every
 change against upstream:
 
 ```bash
