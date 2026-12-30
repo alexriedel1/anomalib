@@ -46,6 +46,7 @@ Available Models:
     - :class:`Padim`: Patch Distribution Modeling
     - :class:`Patchcore`: Patch Core
     - :class:`Patchflow`: Patch Flow
+    - :class:`PlaceCore`: PatchCore on projected residuals with a colour check at the matching place
     - :class:`Rad`: Retrieval-based Anomaly Detection
     - :class:`ReverseDistillation`: Reverse Knowledge Distillation
     - :class:`Stfpm`: Student-Teacher Feature Pyramid Matching
@@ -82,6 +83,7 @@ from .mh_patchcore import MHPatchcore
 from .padim import Padim
 from .patchcore import Patchcore
 from .patchflow import Patchflow
+from .place_core import PlaceCore
 from .rad import Rad
 from .reverse_distillation import ReverseDistillation
 from .stfpm import Stfpm
@@ -118,6 +120,7 @@ __all__ = [
     "Padim",
     "Patchcore",
     "Patchflow",
+    "PlaceCore",
     "Rad",
     "ReverseDistillation",
     "Stfpm",

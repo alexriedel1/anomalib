@@ -43,6 +43,7 @@ Image Models:
     - PaDiM (:class:`anomalib.models.image.Padim`)
     - PatchCore (:class:`anomalib.models.image.Patchcore`)
     - PatchFlow (:class:`anomalib.models.image.Patchflow`)
+    - PlaceCore (:class:`anomalib.models.image.PlaceCore`)
     - RAD (:class:`anomalib.models.image.Rad`)
     - Reverse Distillation (:class:`anomalib.models.image.ReverseDistillation`)
     - STFPM (:class:`anomalib.models.image.Stfpm`)
@@ -94,6 +95,7 @@ from .image import (
     Padim,
     Patchcore,
     Patchflow,
+    PlaceCore,
     Rad,
     ReverseDistillation,
     Stfpm,
@@ -147,6 +149,7 @@ __all__ = [
     "Padim",
     "Patchcore",
     "Patchflow",
+    "PlaceCore",
     "Rad",
     "ReverseDistillation",
     "Stfpm",
