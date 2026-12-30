@@ -175,6 +175,9 @@ class TestAPI:
             if export_type in {ExportType.ONNX, ExportType.OPENVINO}:
                 pytest.skip("CFM uses dynamic point-cloud ops that are not ONNX/OpenVINO exportable")
 
+        if model_name == "place_core" and export_type in {ExportType.ONNX, ExportType.OPENVINO}:
+            pytest.skip("PlaceCore solves linear systems per patch, which ONNX/OpenVINO cannot export")
+
         # Use context manager only for CSFlow
         with increased_recursion_limit() if model_name == "csflow" else contextlib.nullcontext():
             engine.export(
@@ -212,6 +215,9 @@ class TestAPI:
             # Keep integration tests lightweight/stable (point ops are memory hungry).
             extra_args["num_group"] = 128
             extra_args["group_size"] = 32
+
+        if model_name == "place_core":
+            extra_args["pre_trained"] = False  # the projector weights are not downloadable
 
         if model_name in {"ai_vad", "fuvas"}:
             pytest.skip("Revisit video models tests")

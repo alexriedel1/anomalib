@@ -72,6 +72,18 @@ Known limitation: loading an exported RADIO model still requires RADIO's hub cod
 (`torch.hub.load("NVlabs/RADIO", ...)`), because its classes live in the hub cache. qbox's startup
 model check does that; a bare Python process gets `No module named 'radio'`.
 
+### 4. PlaceCore
+
+New model, only in this fork: `src/anomalib/models/image/place_core/`, registered in the two `__init__.py` files above
+it. Tests are in `tests/unit/models/image/place_core/`, the docs page is
+`docs/source/markdown/guides/reference/models/image/place_core.md`.
+
+- The projector weights (`dinov2_reg4_projector_v4_ep3.pth`, 63 MB) are not in git. Copy them to
+  `pre_trained/place_core/` or pass `projector_path`.
+- `precision="float16"` runs only DINOv2 in bfloat16; the rest stays in float32, as it was benchmarked.
+- The light correction is part of the torch model, so it also works with qbox's own pre-processor. That one must not
+  convert to grey for PlaceCore.
+
 ## Keeping the changes when merging upstream
 
 1. `git fetch https://github.com/open-edge-platform/anomalib.git main && git merge FETCH_HEAD`.
