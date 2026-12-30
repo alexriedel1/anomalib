@@ -15,7 +15,7 @@ Example:
     >>> from anomalib.models import PlaceCore
 
     >>> datamodule = Folder(name="parts", root="./datasets/parts", normal_dir="good")  # doctest: +SKIP
-    >>> model = PlaceCore(projector_path="./pre_trained/place_core/projector.pth")  # doctest: +SKIP
+    >>> model = PlaceCore()  # doctest: +SKIP
     >>> Engine().fit(model=model, datamodule=datamodule)  # doctest: +SKIP
 
 See Also:
@@ -29,7 +29,6 @@ from typing import Any
 
 import torch
 from lightning.pytorch.utilities.types import STEP_OUTPUT
-from torch import nn
 from torchvision.transforms.v2 import Compose, GaussianBlur, Normalize, Resize
 
 from anomalib import LearningType, PrecisionType
@@ -45,15 +44,15 @@ from .torch_model import PATCH_SIZE, PlaceCoreModel
 
 logger = logging.getLogger(__name__)
 
-PROJECTOR_PATH = "./pre_trained/place_core/dinov2_reg4_projector_v4_ep3.pth"
+PROJECTOR_PATH = Path(__file__).parent / "weights" / "dinov2_reg4_projector_v4_ep3.pth"
 
 
 class PlaceCore(MemoryBankMixin, AnomalibModule):
     """PlaceCore Lightning module.
 
     Args:
-        projector_path (str | Path | None): Weights of the projector. They are not downloaded automatically. Ignored if
-            ``pre_trained`` is ``False``. Defaults to ``"./pre_trained/place_core/dinov2_reg4_projector_v4_ep3.pth"``.
+        projector_path (str | Path | None): Weights of the projector. ``None`` uses the weights that come with anomalib.
+            Ignored if ``pre_trained`` is ``False``. Defaults to ``None``.
         pre_trained (bool): Whether to load the pretrained DINOv2 and projector weights. Defaults to ``True``.
         coreset_sampling_ratio (float): Share of the patches kept in the memory bank. Defaults to ``0.1``.
         even_light (bool): Whether to match the light of every image to the good training images.
@@ -68,19 +67,22 @@ class PlaceCore(MemoryBankMixin, AnomalibModule):
         post_processor (PostProcessor | bool): Post-processor instance or flag. Defaults to ``True``.
         evaluator (Evaluator | bool): Evaluator instance or flag. Defaults to ``True``.
         visualizer (Visualizer | bool): Visualizer instance or flag. Defaults to ``True``.
+
+    Raises:
+        ValueError: If the precision is not supported.
     """
 
     def __init__(
         self,
-        projector_path: str | Path | None = PROJECTOR_PATH,
+        projector_path: str | Path | None = None,
         pre_trained: bool = True,
         coreset_sampling_ratio: float = 0.1,
         even_light: bool = True,
         colour_limit: float = 25.0,
         max_images: int = 32,
         precision: str | PrecisionType = PrecisionType.FLOAT16,
-        pre_processor: nn.Module | bool = True,
-        post_processor: nn.Module | bool = True,
+        pre_processor: PreProcessor | bool = True,
+        post_processor: PostProcessor | bool = True,
         evaluator: Evaluator | bool = True,
         visualizer: Visualizer | bool = True,
     ) -> None:
@@ -96,7 +98,7 @@ class PlaceCore(MemoryBankMixin, AnomalibModule):
         self.hparams["precision"] = precision.value
 
         self.model = PlaceCoreModel(
-            projector_path=projector_path if pre_trained else None,
+            projector_path=(projector_path or PROJECTOR_PATH) if pre_trained else None,
             pre_trained=pre_trained,
             even_light=even_light,
             colour_limit=colour_limit,

@@ -78,13 +78,26 @@ New model, only in this fork: `src/anomalib/models/image/place_core/`, registere
 it. Tests are in `tests/unit/models/image/place_core/`, the docs page is
 `docs/source/markdown/guides/reference/models/image/place_core.md`.
 
-- The projector weights (`dinov2_reg4_projector_v4_ep3.pth`, 63 MB) are not in git. Copy them to
-  `pre_trained/place_core/` or pass `projector_path`.
+- The projector weights (`weights/dinov2_reg4_projector_v4_ep3.pth`, 63 MB) are part of the package, so
+  `PlaceCore()` works after a plain install. `projector_path` selects others.
 - `precision="float16"` runs only DINOv2 in bfloat16; the rest stays in float32, as it was benchmarked.
 - The light correction is part of the torch model, so it also works with qbox's own pre-processor. That one must not
   convert to grey for PlaceCore.
 
-### 5. Windows install
+### 5. ADPretrain
+
+New model, only in this fork: `src/anomalib/models/image/adpretrain/`, the predecessor of PlaceCore. It started in
+qboxv2 (`qbox/training/adpretrain`) and gives the same results as the version there. Tests are in
+`tests/unit/models/image/adpretrain/`, the docs page is
+`docs/source/markdown/guides/reference/models/image/adpretrain.md`.
+
+- The projector weights (`weights/dinov2_reg4_adpretrain_v2small_ep2.pth`, 63 MB) are part of the package. The
+  projector code is shared with PlaceCore.
+- `ADPretrain.model` stays a `PatchcoreModel`, which qbox's patch exclusion relies on.
+- Models exported by qbox before the move load their code from `training.adpretrain`. Keep that folder in qboxv2 as long
+  as such models are in use.
+
+### 6. Windows install
 
 `pyproject.toml` caps `torchcodec` below 1.0.0 on Windows for the `cu130` extra, because 1.0.0+cu130 has no Windows wheel and
 `uv sync --extra cu130` fails there. Drop the cap once upstream has one.

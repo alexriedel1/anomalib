@@ -4,6 +4,13 @@
 :margin: 1 1 0 0
 :gutter: 1
 
+:::{grid-item-card} {material-regular}`model_training;1.5em` ADPretrain
+:link: ./adpretrain
+:link-type: doc
+
+ADPretrain: PatchCore on Projected Residuals of DINOv2 Features
+:::
+
 :::{grid-item-card} {material-regular}`model_training;1.5em` AnomalyVFM
 :link: ./anomalyvfm
 :link-type: doc
@@ -255,6 +262,7 @@ WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation
 :caption: Image Models
 :hidden:
 
+./adpretrain
 ./anomalyvfm
 ./anomaly_dino
 ./cfa

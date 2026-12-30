@@ -284,6 +284,9 @@ class TestAPI:
         if model_name == "place_core" and export_type in {ExportType.ONNX, ExportType.OPENVINO}:
             pytest.skip("PlaceCore solves linear systems per patch, which ONNX/OpenVINO cannot export")
 
+        if model_name == "a_d_pretrain" and export_type in {ExportType.ONNX, ExportType.OPENVINO}:
+            pytest.skip("ADPretrain is only supported as a Torch export")
+
         # Use context manager only for CSFlow
         with increased_recursion_limit() if model_name == "csflow" else contextlib.nullcontext():
             onnx_path = _ONNX_CACHE.get(model_name)
@@ -364,8 +367,8 @@ class TestAPI:
             extra_args["num_group"] = 128
             extra_args["group_size"] = 32
 
-        if model_name == "place_core":
-            extra_args["pre_trained"] = False  # the projector weights are not downloadable
+        if model_name in {"place_core", "a_d_pretrain"}:
+            extra_args["pre_trained"] = False  # no download of the DINOv2 weights
 
         if model_name in {"ai_vad", "fuvas"}:
             pytest.skip("Revisit video models tests")

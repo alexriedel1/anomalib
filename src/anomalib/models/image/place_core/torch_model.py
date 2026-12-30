@@ -115,10 +115,7 @@ class PlaceCoreModel(DynamicBufferMixin, nn.Module):
             FileNotFoundError: If the file does not exist.
         """
         if not Path(path).is_file():
-            msg = (
-                f"PlaceCore projector weights not found: {Path(path).resolve()}. They are not downloaded: "
-                "copy the file there or pass projector_path."
-            )
+            msg = f"PlaceCore projector weights not found: {Path(path).resolve()}."
             raise FileNotFoundError(msg)
         state = torch.load(path, map_location="cpu", weights_only=True)["projectors"]
         for level, projector in self.projector.items():

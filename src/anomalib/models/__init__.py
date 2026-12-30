@@ -21,6 +21,7 @@ Example:
 The module provides both image and video anomaly detection models:
 
 Image Models:
+    - ADPretrain (:class:`anomalib.models.image.ADPretrain`)
     - AnomalyVFM (:class:`anomalib.models.image.AnomalyVFM`)
     - CFA (:class:`anomalib.models.image.Cfa`)
     - Cflow (:class:`anomalib.models.image.Cflow`)
@@ -72,6 +73,7 @@ from anomalib.utils.path import convert_snake_to_pascal_case, convert_to_snake_c
 from .image import (
     CFM,
     L2BT,
+    ADPretrain,
     AnomalyDINO,
     AnomalyVFM,
     Cfa,
@@ -123,6 +125,7 @@ class UnknownModelError(ModuleNotFoundError):
 
 __all__ = [
     "AiVad",
+    "ADPretrain",
     "AnomalyDINO",
     "AnomalyVFM",
     "CFM",

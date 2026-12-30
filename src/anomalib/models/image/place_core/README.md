@@ -4,6 +4,8 @@ PatchCore on projected residual features of DINOv2, with a colour check at the m
 
 Model Type: Segmentation
 
+The [paper](placecore_paper.pdf) and the [poster](placecore_poster.pdf) explain every step.
+
 ## Description
 
 1. **Even light.** Every image gets the brightness and the brightness centre of the good images.
@@ -19,8 +21,8 @@ lie in roughly the same place. Parts scattered at random can raise false alarms.
 
 ## Usage
 
-The projector weights are not downloaded automatically. Place them at
-`./pre_trained/place_core/dinov2_reg4_projector_v4_ep3.pth` or pass `projector_path`.
+The projector weights come with anomalib (`weights/dinov2_reg4_projector_v4_ep3.pth`). Pass `projector_path` to use
+others. The DINOv2 weights are downloaded from Hugging Face on first use.
 
 ```python
 from anomalib.data import Folder

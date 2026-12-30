@@ -23,6 +23,7 @@ Example:
     >>> predictions = engine.predict(model=model, datamodule=datamodule)  # doctest: +SKIP
 
 Available Models:
+    - :class:`ADPretrain`: PatchCore on projected residuals of DINOv2 features
     - :class:`AnomalyVFM`: Transforming Vision Foundation Models into Zero-Shot Anomaly Detectors
     - :class:`AnomalyDINO`: Boost Memorybank Models with DINOv2
     - :class:`Cfa`: Contrastive Feature Aggregation
@@ -58,6 +59,7 @@ Available Models:
     - :class:`WinClip`: Zero-/Few-Shot CLIP-based Detection
 """
 
+from .adpretrain import ADPretrain
 from .anomaly_dino import AnomalyDINO
 from .anomalyvfm import AnomalyVFM
 from .cfa import Cfa
@@ -95,6 +97,7 @@ from .vlm_ad import VlmAd
 from .winclip import WinClip
 
 __all__ = [
+    "ADPretrain",
     "AnomalyVFM",
     "AnomalyDINO",
     "Cfa",
