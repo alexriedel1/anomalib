@@ -1,5 +1,7 @@
 # Project related
 datasets
+my_datasets/
+/2/
 !src/anomalib/data/datasets
 pre_trained
 results
