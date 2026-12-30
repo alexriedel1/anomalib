@@ -84,6 +84,11 @@ it. Tests are in `tests/unit/models/image/place_core/`, the docs page is
 - The light correction is part of the torch model, so it also works with qbox's own pre-processor. That one must not
   convert to grey for PlaceCore.
 
+### 5. Windows install
+
+`pyproject.toml` caps `torchcodec` below 1.0.0 on Windows for the `cu130` extra, because 1.0.0+cu130 has no Windows wheel and
+`uv sync --extra cu130` fails there. Drop the cap once upstream has one.
+
 ## Keeping the changes when merging upstream
 
 1. `git fetch https://github.com/open-edge-platform/anomalib.git main && git merge FETCH_HEAD`.

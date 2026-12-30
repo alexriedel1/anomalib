@@ -131,7 +131,8 @@ cu126 = [
 ]
 cu130 = [
     "torch>=2.10.0 ; sys_platform == 'linux' or sys_platform == 'win32'",
-    "torchcodec>=0.9.0 ; sys_platform == 'linux' or sys_platform == 'win32'",
+    "torchcodec>=0.9.0 ; sys_platform == 'linux'",
+    "torchcodec>=0.9.0,<1.0.0 ; sys_platform == 'win32'",  # 1.0.0+cu130 has no Windows wheel
     "torchvision>=0.25.0 ; sys_platform == 'linux' or sys_platform == 'win32'",
 ]
 rocm = [
